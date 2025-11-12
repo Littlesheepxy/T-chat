@@ -1,0 +1,299 @@
+/**
+ * 集成语音消息的输入组件样式
+ * 类似微信的语音输入交互
+ */
+
+.message-input-with-voice {
+  width: 100%;
+  background: white;
+  border-top: 1px solid #e4e4e4;
+}
+
+.input-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+/* 模式切换按钮（语音/键盘） */
+.mode-toggle-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: #f0f2f5;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.mode-toggle-btn:hover {
+  background: #e4e6eb;
+}
+
+.mode-toggle-btn.active {
+  background: #006EFF;
+  color: white;
+}
+
+/* 输入区域 */
+.input-area {
+  flex: 1;
+  min-height: 36px;
+}
+
+/* 文本输入包装器 */
+.text-input-wrapper {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.text-input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #e4e6eb;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.text-input:focus {
+  border-color: #006EFF;
+}
+
+.send-text-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #006EFF;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.send-text-btn:hover {
+  background: #0052CC;
+}
+
+.send-text-btn:active {
+  transform: scale(0.98);
+}
+
+/* 语音输入区域 */
+.voice-input-area {
+  width: 100%;
+}
+
+/* 录音容器 */
+.recording-container {
+  width: 100%;
+}
+
+.record-btn {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background: #f0f2f5;
+  color: #333;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.record-btn:hover {
+  background: #e4e6eb;
+}
+
+.record-btn:active {
+  transform: scale(0.98);
+}
+
+.record-btn.recording {
+  background: #ff4757;
+  color: white;
+}
+
+.record-btn.recording:hover {
+  background: #ee5a6f;
+}
+
+.record-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 录音指示器 */
+.recording-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.3);
+  }
+}
+
+.mic-icon {
+  font-size: 18px;
+}
+
+/* 语音预览 */
+.voice-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #f0f2f5;
+  border-radius: 8px;
+}
+
+.preview-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.play-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #006EFF;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.play-btn:hover {
+  background: #0052CC;
+  transform: scale(1.1);
+}
+
+.play-btn:active {
+  transform: scale(0.95);
+}
+
+.duration {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+/* 预览操作按钮 */
+.preview-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.cancel-btn,
+.send-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.cancel-btn {
+  background: #e4e6eb;
+  color: #333;
+}
+
+.cancel-btn:hover {
+  background: #d0d2d7;
+}
+
+.send-btn {
+  background: #006EFF;
+  color: white;
+}
+
+.send-btn:hover {
+  background: #0052CC;
+}
+
+.cancel-btn:disabled,
+.send-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .input-container {
+    padding: 10px 12px;
+  }
+
+  .mode-toggle-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+
+  .record-btn {
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .preview-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .cancel-btn,
+  .send-btn {
+    padding: 8px 12px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-preview {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .preview-info {
+    justify-content: center;
+  }
+
+  .preview-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+

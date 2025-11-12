@@ -1,0 +1,93 @@
+/**
+ * 语音消息输入组件样式（类似 Sendbird 风格）
+ */
+
+.voice-message-input {
+  width: 100%;
+  background: white;
+  border-top: 1px solid #e4e4e4;
+}
+
+/* 消息输入容器 */
+.message-input-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+/* 语音消息按钮 */
+.voice-message-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.voice-message-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.voice-message-btn:active {
+  transform: scale(0.95);
+}
+
+/* 语音录制容器 */
+.voice-recorder-container {
+  padding: 16px;
+  background: #f8f9fa;
+  border-top: 2px solid #667eea;
+}
+
+/* 发送中状态 */
+.voice-sending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .message-input-container {
+    padding: 10px 12px;
+  }
+
+  .voice-message-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  .voice-recorder-container {
+    padding: 12px;
+  }
+}
+
